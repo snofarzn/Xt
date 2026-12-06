@@ -17,8 +17,9 @@ jobs:
           mkdir -p "$DIR/Sources" "$DIR/Tests"
           find work -type f \( -name '*.h' -o -name '*.mm' \) ! -name '._*' ! -path '*/__MACOSX/*' ! -path "$DIR/Sources/*" -exec mv {} "$DIR/Sources/" \;
           find work -type f -name 'pure_tests.cpp' ! -path '*/__MACOSX/*' ! -path "$DIR/Tests/*" -exec mv {} "$DIR/Tests/" \;
+          grep -q CoreGraphics "$DIR/Makefile" || sed -i '' 's/-framework QuartzCore/-framework CoreGraphics -framework QuartzCore/' "$DIR/Makefile"
           echo "DIR=$DIR" >> "$GITHUB_ENV"
-          ls -R "$DIR"
+          grep -n framework "$DIR/Makefile"
       - name: Pure logic checks
         run: make -C "$DIR" test
       - name: Build dylib
